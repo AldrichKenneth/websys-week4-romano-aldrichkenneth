@@ -1,0 +1,84 @@
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+ 
+body {
+    min-height: 100vh;
+}
+ 
+.cover {
+    width: 100%;
+    height: 100vh;
+    background-image: url(elon_musk.jpg);
+    overflow: auto;
+}
+ 
+ 
+#header {
+    font-family: "Urbanist", sans-serif;
+    display: grid;
+    margin-top: 30vh;
+    color: white;
+}
+ 
+#header h1 {
+    margin-left: 7%;
+    font-size: 180px;
+    font-weight: bold;
+}
+ 
+#header h3 {
+    margin-left: 7%;
+    font-size: 25px;
+}
+ 
+ 
+.button {
+    margin-top: 4rem;
+    margin-left: 7%;
+    padding: 1em 2em;
+    border: none;
+    border-radius: 50px;
+    font-family: "Inter", sans-serif;
+    font-weight: bold;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    cursor: pointer;
+    color: white;
+    background-color: #161616;
+    transition: all 1000ms;
+    font-size: 22px;
+    position: relative;
+    overflow: hidden;
+    outline: 2px solid white;
+}
+
+button:hover {
+    color: black;
+    transform: scale(1.1);
+    outline: 2px solid rgb(168, 168, 168);
+    box-shadow: 4px 5px 17px -4px white;
+}
+
+button::before {
+    content: "";
+    position: absolute;
+    left: -50px;
+    top: 0;
+    width: 0;
+    height: 100%;
+    background-color: white;
+    transform: skewX(45deg);
+    z-index: -1;
+    transition: width 1000ms;
+}
+
+button:hover::before {
+    width: 250%;
+}
+
+
+ 
+ 

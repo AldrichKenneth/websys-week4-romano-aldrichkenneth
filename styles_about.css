@@ -1,0 +1,269 @@
+/* WEBSITE ANALYSIS: 
+1. Which sections are crowded?
+Analyzing my website, the About Me section is the most crowded area. The two large text blocks are dense walls of text and 
+the paragraphs feel heavy and intimidating to read. The Contact section is also somewhat cramped. The three contact lines 
+are stacked tightly with no breathing room between them.
+
+2. Which elements lack spacing?
+The gaps between About Me, My Hobbies, Favorite Websites, and Contact sections need more horizontal padding. The bullet list 
+items in the My Hobbies section also have very minimal line spacing, making them feel stacked rather than scannable.
+
+3. What layout problems do you see?
+Text in the About Me section stretches very wide, nearing its full width, while the Favorite Websites grid is more constrained. 
+There's no consistent max-width container applied uniformly. Furthermore, it feels like there is no visual hierarchy between sections. 
+All of them look the same weight. There are no dividers or spacing differences to signal transitions between About Me, My Hobbies, etc.
+*/
+
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+    background-color: #eeecea;
+}
+
+body {
+    min-height: 100vh;
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 1rem 7rem 4rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    font-family: "Inter", sans-serif;
+    color: #332f2f;
+
+    /* Background color for center content area */
+    background-color: #ffffff;
+}
+
+/* NAVIGATION MENU */
+nav {
+    margin: 2rem auto 0;     
+    padding: 0 2px;        
+    background-color: white;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    border: 3px solid black;          
+    border-radius: 50px;
+    width: fit-content;        
+    max-width: 90%;            
+}
+
+nav a {
+    display: block;
+    color: black;
+    font-family: "Roboto", sans-serif;
+    font-size: 16px;
+    font-weight: bold;
+    text-align: center;
+    padding: 16px 22px;
+    margin: 3px;
+    text-decoration: none;
+    border-radius: 50px;
+    white-space: nowrap;  
+    transition: background-color 0.2s, color 0.2s;   
+}
+
+nav a:hover {
+    background-color: black;
+    color: white;
+    text-shadow: 1px 0 0 gray;
+}
+/* END OF NAVIGATION MENU */
+
+/* WEBPAGE IMAGES */
+.img-wrapper {
+    text-align: center;
+}
+
+.img-wrapper img {
+    width: 200px;
+    height: 200px;
+    padding-top: -2rem;
+}
+
+.gif-wrapper {
+    text-align: center;
+}
+
+.gif-wrapper img {
+    margin-top: 3rem;
+    max-width: 100%;
+    border-radius: 12px;
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+
+/* SECTIONS */
+section {
+    scroll-margin-top: 2rem;
+    padding: 2.5rem 0;
+    margin-bottom: 0;
+    border-bottom: 1px solid #dedad4;
+}
+
+section:first-of-type {
+    border-bottom: none;
+}
+
+section:last-of-type {
+    border-bottom: none;
+}
+
+/* Phrases above each section heading */
+.section-label {
+    display: block;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: #999691;
+    margin-bottom: 0.5rem;
+}
+
+section h2 {
+    font-size: 45px;
+    margin-bottom: 2rem;
+    letter-spacing: -0.5px;
+}
+
+
+/* TYPOGRAPHY */
+p {
+    margin: 1.25rem 0;
+    font-size: 20px;
+    letter-spacing: 0.5px;
+    line-height: 1.85;
+    max-width: 780px;
+}
+
+p:first-of-type {
+    margin-top: 0;
+}
+
+ul, ol {
+    margin-top: 1.25rem;
+    padding-left: 2rem;
+    font-size: 20px;
+    color: #333;
+    letter-spacing: 0.5px;
+    line-height: 2.2rem;
+}
+
+li {
+    margin-bottom: 0.4rem;
+}
+
+
+/* HOBBIES CARD GRID */
+.hobbies-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+    margin-top: 1.5rem;
+}
+
+.hobby-card {
+    display: flex;
+    align-items: center;
+    padding: 1.25rem 1.5rem;
+    background-color: white;
+    border: 2px solid black;
+    border-radius: 12px;
+    font-size: 17px;
+    font-weight: bold;
+    color: black;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+
+/* FAVORITE WEBSITES CARDS */
+.cards-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+    margin-top: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.card {
+    display: flex;
+    align-items: center;
+    padding: 1.25rem 1.5rem;
+    background-color: white;
+    border: 2px solid black;
+    border-radius: 12px;
+    text-decoration: none;
+    color: black;
+    font-size: 17px;
+    font-weight: bold;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.card:hover {
+    background-color: black;
+    color: white;
+}
+
+
+/* CONTACT ROWS */
+.contact-info {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    margin-top: 1.5rem;
+}
+
+.contact-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    padding: 1rem 1.25rem;
+    background-color: #eeecea;
+    border: 1px solid #dedad4;
+    border-radius: 10px;
+    font-size: 16px;
+    line-height: 1.6;
+    letter-spacing: 0.3px;
+}
+
+.contact-row strong {
+    min-width: 140px;
+    flex-shrink: 0;
+    color: #332f2f;
+}
+
+.contact-row span {
+    color: #5a5652;
+}
+
+.contact-row a {
+    color: #4a6fa5;
+    text-decoration: none;
+}
+
+.contact-row a:hover {
+    text-decoration: underline;
+}
+
+
+/* FOOTER */
+footer {
+    border-top: 1px solid #ccc;
+    padding-top: 1.5rem;
+    margin-top: 1rem;
+}
+
+footer p {
+    margin: 0;
+    font-size: 14px;
+    color: #777;
+    line-height: 1.7;
+}
